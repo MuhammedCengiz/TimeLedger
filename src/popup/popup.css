@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TimeTracker — Retro Computer Modern UI (Light & Dark Themes)
+   TimeLedger — Retro Computer Modern UI (Light & Dark Themes)
    Zero external fonts or dependencies. Crisp 1px/bevel geometry.
    ========================================================================== */
 
@@ -146,7 +146,6 @@ body {
 
 .title-icon {
   display: block;
-  image-rendering: pixelated;
   flex-shrink: 0;
 }
 

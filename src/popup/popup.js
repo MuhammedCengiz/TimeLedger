@@ -217,7 +217,7 @@
     const dateStamp = Core.toLocalDateKey(new Date(now));
     const scopeSlug = scope === "all" ? "all" : state.range;
     const filename =
-      "timetracker-" + scopeSlug + "-" + dateStamp + "." + format;
+      "timeledger-" + scopeSlug + "-" + dateStamp + "." + format;
 
     if (format === "csv") {
       const csv = Core.exportToCSV(state.data, state.range, scope, now);
