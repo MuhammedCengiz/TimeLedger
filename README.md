@@ -1,0 +1,1 @@
+A small extension for tracking your web usage
