@@ -1,0 +1,11 @@
+# Build artifacts & packaged extensions
+*.xpi
+*.zip
+web-ext-artifacts/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
