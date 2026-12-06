@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TimeTracker</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="window-shell">
+    <!-- Classic Retro Title Bar -->
+    <header class="title-bar">
+      <div class="title-brand">
+        <img class="title-icon" src="../../icons/icon.svg" alt="" width="16" height="16">
+        <span class="title-text">TimeTracker</span>
+        <span class="title-badge">v1.0</span>
+      </div>
+      <div class="title-actions">
+        <button type="button" id="theme-toggle" class="retro-btn title-btn" title="Switch Light / Dark theme" aria-label="Switch Light or Dark theme">
+          <span id="theme-icon" class="btn-icon" aria-hidden="true"></span>
+          <span id="theme-label">Dark</span>
+        </button>
+        <button type="button" id="export-open-btn" class="retro-btn title-btn accent-btn" title="Export usage data (CSV or JSON)">
+          <span class="btn-icon" aria-hidden="true">&#8615;</span>
+          <span>Export</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="window-body">
+      <!-- Retro Recessed Summary Readouts -->
+      <section class="summary-strip" aria-label="Summary">
+        <div class="readout-box">
+          <span class="readout-label">TOTAL TIME</span>
+          <span id="stat-total" class="readout-value mono">00:00:00</span>
+        </div>
+        <div class="readout-box readout-compact">
+          <span class="readout-label">SITES</span>
+          <span id="stat-sites" class="readout-value mono">0</span>
+        </div>
+        <div class="readout-box readout-wide">
+          <span class="readout-label">TOP SITE</span>
+          <span id="stat-top" class="readout-value truncate" title="-">—</span>
+        </div>
+      </section>
+
+      <!-- Controls: Range Tabs & View Switcher -->
+      <section class="toolbar" aria-label="Filters and Views">
+        <div class="btn-group" role="tablist" aria-label="Time range">
+          <button type="button" class="retro-btn tab-btn is-active" role="tab" aria-selected="true" data-range="24h">24H</button>
+          <button type="button" class="retro-btn tab-btn" role="tab" aria-selected="false" data-range="1w">1W</button>
+          <button type="button" class="retro-btn tab-btn" role="tab" aria-selected="false" data-range="1m">1M</button>
+          <button type="button" class="retro-btn tab-btn" role="tab" aria-selected="false" data-range="1y">1Y</button>
+        </div>
+
+        <div class="btn-group" role="tablist" aria-label="Chart view">
+          <button type="button" class="retro-btn view-btn is-active" role="tab" aria-selected="true" data-view="pie" title="Pie chart view">Pie</button>
+          <button type="button" class="retro-btn view-btn" role="tab" aria-selected="false" data-view="table" title="Table view">Table</button>
+          <button type="button" class="retro-btn view-btn" role="tab" aria-selected="false" data-view="bars" title="Activity timeline bars">Bars</button>
+        </div>
+      </section>
+
+      <!-- Main Recessed Content Viewport -->
+      <section id="viewport" class="viewport" aria-live="polite"></section>
+    </main>
+
+    <!-- Retro Status Bar -->
+    <footer class="status-bar">
+      <div class="status-cell status-active">
+        <span id="status-led" class="led" aria-hidden="true"></span>
+        <span id="status-text" class="truncate">Initializing...</span>
+      </div>
+      <div id="status-range" class="status-cell status-range mono">Last 24h</div>
+    </footer>
+  </div>
+
+  <!-- Export Format Modal (CSV or JSON) -->
+  <div id="export-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="export-modal-title">
+    <div class="modal-window">
+      <div class="title-bar modal-title-bar">
+        <span id="export-modal-title" class="title-text">Export Data</span>
+        <button type="button" id="export-close-btn" class="retro-btn close-btn" aria-label="Close export dialog">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-prompt">Choose what to export and select a file format:</p>
+
+        <fieldset class="scope-fieldset">
+          <legend>Data Scope</legend>
+          <label class="scope-option">
+            <input type="radio" name="export-scope" value="range" checked>
+            <span id="export-scope-range-label">Selected range (Last 24 hours)</span>
+          </label>
+          <label class="scope-option">
+            <input type="radio" name="export-scope" value="all">
+            <span>All recorded history</span>
+          </label>
+        </fieldset>
+
+        <div class="format-choices">
+          <button type="button" id="export-csv-btn" class="retro-btn format-btn">
+            <span class="format-title">CSV</span>
+            <span class="format-desc">Spreadsheet / Excel</span>
+          </button>
+          <button type="button" id="export-json-btn" class="retro-btn format-btn">
+            <span class="format-title">JSON</span>
+            <span class="format-desc">Full structured data</span>
+          </button>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="export-cancel-btn" class="retro-btn">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast feedback inside popup -->
+  <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
+
+  <script src="../core.js"></script>
+  <script src="charts.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
