@@ -95,6 +95,10 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+body {
+  padding: 4px;
+}
+
 .mono {
   font-family: "Consolas", "Cascadia Mono", "Courier New", ui-monospace, monospace;
   font-variant-numeric: tabular-nums;
@@ -111,6 +115,8 @@ body {
   display: flex;
   flex-direction: column;
   border: 2px solid var(--border-outer);
+  border-radius: 2px;
+  overflow: hidden;
   background: var(--bg-chassis);
   box-shadow:
     inset 1px 1px 0 var(--bevel-light),
@@ -707,6 +713,8 @@ body {
   max-width: 310px;
   background: var(--bg-chassis);
   border: 2px solid var(--border-outer);
+  border-radius: 2px;
+  overflow: hidden;
   box-shadow:
     inset 1px 1px 0 var(--bevel-light),
     inset -1px -1px 0 var(--bevel-dark),
